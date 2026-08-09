@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Design tokens — one system, two skins.
+
+   The platform is dark-first (a lit gallery in a dark room). Light mode is not
+   an inversion; it is a separate material: warm archival paper. Every surface,
+   line and shadow is defined per skin so neither mode is an afterthought.
+
+   Per-story accent colours are injected at runtime onto [data-story] as
+   --story-* custom properties; everything downstream reads those.
+   ========================================================================== */
+
+:root {
+  /* ---- Type ------------------------------------------------------------ */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-prose: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+
+  /* Fluid type scale, 360px → 1440px viewport */
+  --step--2: clamp(0.72rem, 0.70rem + 0.10vw, 0.78rem);
+  --step--1: clamp(0.84rem, 0.81rem + 0.14vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.36vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.31rem + 0.66vw, 1.94rem);
+  --step-3: clamp(1.76rem, 1.52rem + 1.1vw, 2.59rem);
+  --step-4: clamp(2.13rem, 1.75rem + 1.7vw, 3.46rem);
+  --step-5: clamp(2.58rem, 1.99rem + 2.6vw, 4.61rem);
+  --step-6: clamp(3.13rem, 2.22rem + 4.0vw, 6.15rem);
+  --step-7: clamp(3.79rem, 2.42rem + 6.0vw, 8.2rem);
+
+  /* ---- Space ----------------------------------------------------------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --sp-11: 12rem;
+
+  /* ---- Measure & rhythm ------------------------------------------------ */
+  --measure: 34rem;        /* prose column: ~66 characters at reading size */
+  --measure-wide: 46rem;
+  --shell: 78rem;          /* page container */
+  --shell-wide: 92rem;
+
+  /* ---- Radii & lines --------------------------------------------------- */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 14px;
+  --r-4: 22px;
+  --r-5: 34px;
+  --r-full: 999px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 140ms;
+  --t-base: 260ms;
+  --t-slow: 520ms;
+  --t-cinematic: 900ms;
+
+  /* ---- Fixed brand hues (identical in both skins) ---------------------- */
+  --brass: #c8a04a;
+  --ember: #d9552f;
+  --ink-blue: #4a6fa5;
+  --sage: #6f8f6a;
+
+  --z-nav: 60;
+  --z-rail: 50;
+  --z-overlay: 80;
+  --z-toast: 90;
+}
+
+/* ---- Dark skin: a lit gallery in a dark room ---------------------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-void: #070609;
+  --bg: #0b0a0f;
+  --bg-raised: #131118;
+  --bg-sunken: #08070b;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.065);
+  --surface-hover: rgba(255, 255, 255, 0.09);
+
+  --ink: #f4f0e8;
+  --ink-strong: #fffdf8;
+  --ink-soft: #b9b2c2;
+  --ink-mute: #837b90;
+  --ink-faint: #574f63;
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-faint: rgba(255, 255, 255, 0.045);
+
+  --accent: var(--brass);
+  --accent-ink: #0b0a0f;
+  --accent-soft: rgba(200, 160, 74, 0.16);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 6px 24px -8px rgba(0, 0, 0, 0.8);
+  --shadow-3: 0 24px 68px -20px rgba(0, 0, 0, 0.92);
+  --shadow-glow: 0 0 0 1px var(--line), 0 30px 80px -40px rgba(0, 0, 0, 1);
+
+  --grain-opacity: 0.055;
+  --vignette: radial-gradient(120% 90% at 50% 0%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+  --art-veil: 0.34;
+}
+
+/* ---- Light skin: warm archival paper ----------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-void: #f3ede2;
+  --bg: #fbf8f3;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f4efe6;
+  --surface: rgba(23, 21, 28, 0.028);
+  --surface-strong: rgba(23, 21, 28, 0.055);
+  --surface-hover: rgba(23, 21, 28, 0.075);
+
+  --ink: #17151c;
+  --ink-strong: #08070b;
+  --ink-soft: #443f4e;
+  --ink-mute: #6b6478;
+  --ink-faint: #9c94a8;
+
+  --line: rgba(23, 21, 28, 0.12);
+  --line-strong: rgba(23, 21, 28, 0.22);
+  --line-faint: rgba(23, 21, 28, 0.06);
+
+  --accent: #96702a;
+  --accent-ink: #fffdf8;
+  --accent-soft: rgba(150, 112, 42, 0.12);
+
+  --shadow-1: 0 1px 2px rgba(40, 30, 20, 0.06);
+  --shadow-2: 0 8px 26px -10px rgba(40, 30, 20, 0.18);
+  --shadow-3: 0 26px 70px -26px rgba(40, 30, 20, 0.3);
+  --shadow-glow: 0 0 0 1px var(--line), 0 26px 70px -40px rgba(40, 30, 20, 0.5);
+
+  --grain-opacity: 0.035;
+  --vignette: radial-gradient(120% 90% at 50% 0%, transparent 55%, rgba(120, 96, 60, 0.1) 100%);
+  --art-veil: 0.1;
+}
+
+/* Reading mode: strip chrome, widen leading, calm the palette.
+   Applied on the story reader only, on top of whichever skin is active. */
+:root[data-reading="on"] {
+  --measure: 36rem;
+  --art-veil: 0.5;
+}
